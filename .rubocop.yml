@@ -15,7 +15,3 @@ Style/GlobalVars:
 Discourse/Plugins/NamespaceMethods:
   Exclude:
     - bin/**/*
-
-Discourse/UseSafeHttpClient:
-  Exclude:
-    - lib/middleware/metrics.rb

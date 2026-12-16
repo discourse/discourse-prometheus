@@ -63,7 +63,11 @@ module DiscoursePrometheus
 
     def metrics(env)
       data =
-        Net::HTTP.get(URI("http://localhost:#{GlobalSetting.prometheus_collector_port}/metrics"))
+        FinalDestination::HTTP.start(
+          "localhost",
+          GlobalSetting.prometheus_collector_port.to_i,
+          allow_private_addresses: true,
+        ) { |http| http.get("/metrics").body }
       [
         200,
         { "content-type" => "text/plain; charset=utf-8", "content-length" => data.bytesize.to_s },
